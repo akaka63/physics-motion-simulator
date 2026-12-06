@@ -7,7 +7,10 @@ function App() {
   return <>
     <main className="wrap">
       <header className="apphead">
-        <span className="icon" aria-hidden="true" style={{ '--tint': "#f1e8ff", '--tone': "#613a9f" }}>◌</span>
+        <div className="head-controls">
+          <span className="icon" aria-hidden="true">◎</span>
+          <a className="source-link" href="https://github.com/akaka63/physics-motion-simulator">GitHub</a>
+        </div>
         <div><h1>物理現象シミュレーター</h1><p>条件を変え、落下・放物運動・衝突を観察する。</p></div>
       </header>
       <Physics />

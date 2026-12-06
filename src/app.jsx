@@ -103,10 +103,10 @@ function measurements(scene) {
 function draw(canvas, scene, showTrace) {
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
-  ctx.fillStyle = '#f4f8ff';
+  ctx.fillStyle = '#141820';
   ctx.fillRect(0, 0, 800, 380);
-  ctx.strokeStyle = '#d6e1ef';
-  ctx.fillStyle = '#465776';
+  ctx.strokeStyle = '#343a4a';
+  ctx.fillStyle = '#aeb9cf';
   ctx.font = '13px sans-serif';
   for (let x = 0; x <= width; x += 10) {
     const [px, y] = point({ x, y: 0 });
@@ -123,14 +123,14 @@ function draw(canvas, scene, showTrace) {
     ctx.lineTo(768, py);
     ctx.stroke();
   }
-  ctx.strokeStyle = '#526682';
+  ctx.strokeStyle = '#737f98';
   ctx.beginPath();
   ctx.moveTo(28, 352);
   ctx.lineTo(769, 352);
   ctx.stroke();
   if (showTrace) {
     scene.trace.forEach((path, i) => {
-      ctx.strokeStyle = i ? '#bf631e' : '#2456be';
+      ctx.strokeStyle = i ? '#ffc08a' : '#a9aaff';
       ctx.lineWidth = 2;
       ctx.beginPath();
       path.forEach((position, j) => {
@@ -146,7 +146,7 @@ function draw(canvas, scene, showTrace) {
     const [x, y] = point(body);
     ctx.beginPath();
     ctx.arc(x, y, radius * 9.25, 0, Math.PI * 2);
-    ctx.fillStyle = i ? '#e38939' : '#2456be';
+    ctx.fillStyle = i ? '#ffc08a' : '#a9aaff';
     ctx.fill();
   });
 }
@@ -213,8 +213,23 @@ export function Physics() {
     setStatus('測定中');
   }
 
-  return <div className="split">
-    <section className="panel stack">
+  return <div className="split stage-first">
+    <section className="panel stage physics-stage">
+      <h2>運動の観察</h2>
+      <div className="metrics">
+        <Metric label="経過時間">{reading.elapsed.toFixed(2)} s</Metric>
+        <Metric label="青い物体の速さ">{reading.speed.toFixed(1)} m/s</Metric>
+        {mode === 'collision' ? <Metric label="物体同士の衝突">{reading.hits} 回</Metric>
+          : <Metric label="最高点（地面基準）">{reading.peak.toFixed(1)} m</Metric>}
+      </div>
+      <canvas ref={canvas} className="canvas" width={800} height={380} aria-label="物体の運動と軌跡" />
+      <div className="row playback">
+        <button className="primary" onClick={togglePlayback}>{playing ? '停止' : '再生'}</button><button onClick={() => reset()}>初期化</button>
+        <label className="check"><input type="checkbox" checked={showTrace} onChange={event => setShowTrace(event.target.checked)} /> 軌跡を表示</label>
+      </div>
+      <p className="status" aria-live="polite">{status}</p>
+    </section>
+    <section className="panel stack physics-control">
       <h2>実験条件</h2>
       <Field label="現象"><select value={mode} onChange={event => reset(event.target.value)}>
         <option value="projectile">放物運動</option><option value="fall">自由落下</option><option value="collision">衝突</option>
@@ -230,20 +245,7 @@ export function Physics() {
           if (!playing && !scene.current?.elapsed) reset();
         }} />
       </label>)}
-      <label className="check"><input type="checkbox" checked={showTrace} onChange={event => setShowTrace(event.target.checked)} /> 軌跡を表示</label>
-      <div className="row"><button className="primary" onClick={togglePlayback}>{playing ? '停止' : '再生'}</button><button onClick={() => reset()}>初期化</button></div>
       <p className="muted">{notes[mode]}</p>
-    </section>
-    <section className="panel">
-      <h2>運動の観察</h2>
-      <div className="metrics">
-        <Metric label="経過時間">{reading.elapsed.toFixed(2)} s</Metric>
-        <Metric label="青い物体の速さ">{reading.speed.toFixed(1)} m/s</Metric>
-        {mode === 'collision' ? <Metric label="物体同士の衝突">{reading.hits} 回</Metric>
-          : <Metric label="最高点（地面基準）">{reading.peak.toFixed(1)} m</Metric>}
-      </div>
-      <canvas ref={canvas} className="canvas" width={800} height={380} aria-label="物体の運動と軌跡" />
-      <p className="status" aria-live="polite">{status}</p>
     </section>
   </div>;
 }
