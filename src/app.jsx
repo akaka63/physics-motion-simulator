@@ -231,6 +231,15 @@ export function Physics() {
     </section>
     <section className="panel stack physics-control">
       <h2>実験条件</h2>
+      <div className="segmented preset-group" role="group" aria-label="重力プリセット">
+        {[["月", 1.6], ["火星", 3.7], ["地球", 9.8]].map(([label, gravity]) =>
+          <button key={label} type="button" aria-pressed={values.gravity === gravity} onClick={() => {
+            const next = { ...params.current, gravity };
+            params.current = next;
+            setValues(next);
+            reset();
+          }}>{label}</button>)}
+      </div>
       <Field label="現象"><select value={mode} onChange={event => reset(event.target.value)}>
         <option value="projectile">放物運動</option><option value="fall">自由落下</option><option value="collision">衝突</option>
       </select></Field>

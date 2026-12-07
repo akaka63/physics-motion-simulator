@@ -208,3 +208,7 @@ td input[type=number] { width: 4.5em; }
   .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
   .apphead > :last-child { grid-row: 1; grid-column: 2; }
 }
+
+:root { background: #111629; color: var(--ink); --accent: #b2bdff; --surface: #1b223c; --well: color-mix(in srgb, #111629 72%, #1b223c); --line: #394569; --soft-line: #394569; }
+
+.apphead{background:#1e2846}.physics-stage{border-top:3px solid #8ea2ff}.physics-stage .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.physics-stage .metric{padding:9px 10px}.physics-stage .metric strong,.physics-control output{font-family:ui-monospace,monospace}.preset-group{width:100%}.preset-group button{flex:1}
